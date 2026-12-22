@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <title>My First Page</title>
-    <!-- Подключение шрифта Sofia из Google Fonts -->
+    <!-- ГЏГ®Г¤ГЄГ«ГѕГ·ГҐГ­ГЁГҐ ГёГ°ГЁГґГІГ  Sofia ГЁГ§ Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
 
     <style>
         body {
-            background-color: rgba(173, 216, 230, 0.5); /* Светло-голубой фон */
+            background-color: rgba(173, 216, 230, 0.5); /* Г‘ГўГҐГІГ«Г®-ГЈГ®Г«ГіГЎГ®Г© ГґГ®Г­ */
             margin: 0;
             height: 100vh;
             overflow: hidden;
         }
 
-        /* Контейнер с картинкой Земли */
+        /* ГЉГ®Г­ГІГҐГ©Г­ГҐГ° Г± ГЄГ Г°ГІГЁГ­ГЄГ®Г© Г‡ГҐГ¬Г«ГЁ */
         #hello_image {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             cursor: pointer;
-            z-index: 5; /* ниже текста, но выше фона */
+            z-index: 5; /* Г­ГЁГ¦ГҐ ГІГҐГЄГ±ГІГ , Г­Г® ГўГ»ГёГҐ ГґГ®Г­Г  */
             -webkit-filter: drop-shadow(5px 5px 5px #4682B4);
             filter: drop-shadow(5px 5px 5px #4682B4);
         }
 
-        /* Анимация вращения Земли */
+        /* ГЂГ­ГЁГ¬Г Г¶ГЁГї ГўГ°Г Г№ГҐГ­ГЁГї Г‡ГҐГ¬Г«ГЁ */
         .rotate {
             animation: rotation 18s infinite linear;
             display: block;
@@ -37,7 +37,7 @@
             to   { transform: rotate(359deg); }
         }
 
-        /* Стили для текста Hello, World! */
+        /* Г‘ГІГЁГ«ГЁ Г¤Г«Гї ГІГҐГЄГ±ГІГ  Hello, World! */
         .container {
             text-align: center;
             color: magenta;
@@ -49,18 +49,18 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            z-index: 10; /* выше картинки */
-            pointer-events: none; /* не перехватывает клики по Земле */
+            z-index: 10; /* ГўГ»ГёГҐ ГЄГ Г°ГІГЁГ­ГЄГЁ */
+            pointer-events: none; /* Г­ГҐ ГЇГҐГ°ГҐГµГўГ ГІГ»ГўГ ГҐГІ ГЄГ«ГЁГЄГЁ ГЇГ® Г‡ГҐГ¬Г«ГҐ */
         }
 
-        /* Заголовок кликабелен отдельно */
+        /* Г‡Г ГЈГ®Г«Г®ГўГ®ГЄ ГЄГ«ГЁГЄГ ГЎГҐГ«ГҐГ­ Г®ГІГ¤ГҐГ«ГјГ­Г® */
         h1 {
             cursor: pointer;
             user-select: none;
-            pointer-events: auto; /* возвращаем клики только заголовку */
+            pointer-events: auto; /* ГўГ®Г§ГўГ°Г Г№Г ГҐГ¬ ГЄГ«ГЁГЄГЁ ГІГ®Г«ГјГЄГ® Г§Г ГЈГ®Г«Г®ГўГЄГі */
         }
 
-        /* Текст Happy New Year */
+        /* Г’ГҐГЄГ±ГІ Happy New Year */
         #demo {
             position: absolute;
             top: 10%;
@@ -73,7 +73,7 @@
             margin: 0;
             text-align: center;
             white-space: nowrap;
-            pointer-events: none; /* не мешает кликам */
+            pointer-events: none; /* Г­ГҐ Г¬ГҐГёГ ГҐГІ ГЄГ«ГЁГЄГ Г¬ */
         }
     </style>
 
@@ -92,12 +92,12 @@
 <body>
 
     <div class="container">
-        <!-- Картинка Земли -->
+        <!-- ГЉГ Г°ГІГЁГ­ГЄГ  Г‡ГҐГ¬Г«ГЁ -->
         <div id="hello_image">
-            <img src="images/world.png" class="rotate" width="400" height="auto" alt="World">
+            <img src="images/golub.png" class="rotate" width="400" height="auto" alt="World">
         </div>
 
-        <!-- Заголовок поверх Земли -->
+        <!-- Г‡Г ГЈГ®Г«Г®ГўГ®ГЄ ГЇГ®ГўГҐГ°Гµ Г‡ГҐГ¬Г«ГЁ -->
         <div id="hello_world">
             <div class="centered">
                 <h1 onclick="playAudio('images/song.mp3')">Hello, World !</h1>
@@ -105,20 +105,20 @@
         </div>
     </div>
 
-    <!-- Место для вывода текста по клику на Землю -->
+    <!-- ГЊГҐГ±ГІГ® Г¤Г«Гї ГўГ»ГўГ®Г¤Г  ГІГҐГЄГ±ГІГ  ГЇГ® ГЄГ«ГЁГЄГі Г­Г  Г‡ГҐГ¬Г«Гѕ -->
     <p id="demo"></p>
 
     <script>
-        // Клик по контейнеру и картинке Земли
+        // ГЉГ«ГЁГЄ ГЇГ® ГЄГ®Г­ГІГҐГ©Г­ГҐГ°Гі ГЁ ГЄГ Г°ГІГЁГ­ГЄГҐ Г‡ГҐГ¬Г«ГЁ
         const imgBox = document.getElementById("hello_image");
         imgBox.addEventListener("click", function () {
             document.getElementById("demo").innerHTML = "Happy New Year";
         });
 
-        // Также ловим клик по самой картинке (на случай если событие не всплывает)
+        // Г’Г ГЄГ¦ГҐ Г«Г®ГўГЁГ¬ ГЄГ«ГЁГЄ ГЇГ® Г±Г Г¬Г®Г© ГЄГ Г°ГІГЁГ­ГЄГҐ (Г­Г  Г±Г«ГіГ·Г Г© ГҐГ±Г«ГЁ Г±Г®ГЎГ»ГІГЁГҐ Г­ГҐ ГўГ±ГЇГ«Г»ГўГ ГҐГІ)
         const worldImg = imgBox.querySelector("img");
         worldImg.addEventListener("click", function (e) {
-            e.stopPropagation(); // предотвращаем двойное срабатывание
+            e.stopPropagation(); // ГЇГ°ГҐГ¤Г®ГІГўГ°Г Г№Г ГҐГ¬ Г¤ГўГ®Г©Г­Г®ГҐ Г±Г°Г ГЎГ ГІГ»ГўГ Г­ГЁГҐ
             document.getElementById("demo").innerHTML = "Happy New Year";
         });
     </script>
