@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>My First Page</title>
+    <!-- Подключение шрифта Sofia из Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+
+    <style>
+        body {
+            background-color: rgba(173, 216, 230, 0.5); /* Светло-голубой фон */
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Контейнер с картинкой Земли */
+        #hello_image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 5; /* ниже текста, но выше фона */
+            -webkit-filter: drop-shadow(5px 5px 5px #4682B4);
+            filter: drop-shadow(5px 5px 5px #4682B4);
+        }
+
+        /* Анимация вращения Земли */
+        .rotate {
+            animation: rotation 18s infinite linear;
+            display: block;
+        }
+
+        @keyframes rotation {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(359deg); }
+        }
+
+        /* Стили для текста Hello, World! */
+        .container {
+            text-align: center;
+            color: magenta;
+            text-shadow: 0 0 3px #FF0000, 0 0 5px #0000FF;
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10; /* выше картинки */
+            pointer-events: none; /* не перехватывает клики по Земле */
+        }
+
+        /* Заголовок кликабелен отдельно */
+        h1 {
+            cursor: pointer;
+            user-select: none;
+            pointer-events: auto; /* возвращаем клики только заголовку */
+        }
+
+        /* Текст Happy New Year */
+        #demo {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            font-family: "Sofia", sans-serif;
+            font-size: 36px;
+            color: blue;
+            margin: 0;
+            text-align: center;
+            white-space: nowrap;
+            pointer-events: none; /* не мешает кликам */
+        }
+    </style>
+
+    <script>
+        var flag = false;
+        function playAudio(url) {
+            if (!flag) {
+                var audio = new Audio(url);
+                audio.loop = true;
+                audio.play();
+                flag = true;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Картинка Земли -->
+        <div id="hello_image">
+            <img src="images/world.png" class="rotate" width="400" height="auto" alt="World">
+        </div>
+
+        <!-- Заголовок поверх Земли -->
+        <div id="hello_world">
+            <div class="centered">
+                <h1 onclick="playAudio('images/song.mp3')">Hello, World !</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Место для вывода текста по клику на Землю -->
+    <p id="demo"></p>
+
+    <script>
+        // Клик по контейнеру и картинке Земли
+        const imgBox = document.getElementById("hello_image");
+        imgBox.addEventListener("click", function () {
+            document.getElementById("demo").innerHTML = "Happy New Year";
+        });
+
+        // Также ловим клик по самой картинке (на случай если событие не всплывает)
+        const worldImg = imgBox.querySelector("img");
+        worldImg.addEventListener("click", function (e) {
+            e.stopPropagation(); // предотвращаем двойное срабатывание
+            document.getElementById("demo").innerHTML = "Happy New Year";
+        });
+    </script>
+
+</body>
+</html>
